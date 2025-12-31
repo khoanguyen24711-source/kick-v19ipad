@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>V27 FUSION PRO - ULTIMATE JP</title>
+    <style>
+        :root { --bg: #050505; --accent: #ff3b30; --green: #4cd964; --card: #1c1c1e; }
+        body { background: var(--bg); color: #fff; font-family: -apple-system, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+        .main-tabs { display: flex; background: #111; border-bottom: 2px solid #333; overflow-x: auto; position: sticky; top: 0; z-index: 100; }
+        .m-tab { padding: 15px 18px; font-size: 11px; color: #888; flex-shrink: 0; text-align: center; border-right: 1px solid #222; min-width: 95px; }
+        .m-tab.active { color: #fff; background: #222; border-bottom: 3px solid var(--accent); }
+        .content { padding: 15px; display: none; padding-bottom: 100px; }
+        .content.active { display: block; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .m-btn { background: var(--card); border: 1px solid #444; color: #fff; padding: 22px 5px; border-radius: 12px; font-size: 14px; font-weight: bold; text-align: center; }
+        .remote-panel { grid-column: span 2; display: none; background: #111; border-radius: 15px; padding: 15px; border: 1px solid var(--accent); margin: 5px 0 15px 0; }
+        .remote-panel.active { display: block; animation: slideDown 0.2s ease; }
+        .remote-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        @keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+        .r-btn { background: #222; border: 1px solid #333; color: #fff; padding: 15px 0; border-radius: 8px; font-size: 11px; font-weight: bold; }
+        .r-btn:active { background: var(--accent); }
+        .r-btn-pwr { background: #800; border-color: #f00; }
+        .r-btn-cls { background: #444; grid-column: span 3; margin-top: 5px; }
+        .scan-card { background: var(--card); border-radius: 12px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--green); }
+        .btn-replay { background: var(--green); color: #000; border: none; padding: 12px 18px; border-radius: 8px; font-weight: bold; }
+        .log { position: fixed; bottom: 0; width: 100%; background: #000; color: var(--green); font-size: 11px; padding: 12px; border-top: 1px solid #333; z-index: 200; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+<div class="main-tabs">
+    <div class="m-tab active" onclick="tab('t1')">日本メーカー</div>
+    <div class="m-tab" onclick="tab('t2')">海外メーカー</div>
+    <div class="m-tab" onclick="tab('t4')">プロジェクター</div>
+    <div class="m-tab" onclick="tab('t3')">格安/その他</div>
+    <div class="m-tab" onclick="tab('t5')">📡 信号解析</div>
+    <div class="m-tab" onclick="tab('t6')" style="color:var(--accent)">⚠️ 危険</div>
+</div>
+
+<div id="t1" class="content active">
+    <div class="grid">
+        <div class="m-btn" onclick="toggleRemote('sony')">SONY</div>
+        <div id="p-sony" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(0,1)">電源</button><button class="r-btn" onclick="send(0,2)">消音</button><button class="r-btn" onclick="send(0,3)">メニュー</button><button class="r-btn" onclick="send(0,4)">音量＋</button><button class="r-btn" onclick="send(0,5)">音量－</button><button class="r-btn" onclick="send(0,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('sony')">閉じる</button></div></div>
+        
+        <div class="m-btn" onclick="toggleRemote('pana')">Panasonic</div>
+        <div id="p-pana" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(1,1)">電源</button><button class="r-btn" onclick="send(1,2)">消音</button><button class="r-btn" onclick="send(1,3)">メニュー</button><button class="r-btn" onclick="send(1,4)">音量＋</button><button class="r-btn" onclick="send(1,5)">音量－</button><button class="r-btn" onclick="send(1,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('pana')">閉じる</button></div></div>
+        
+        <div class="m-btn" onclick="toggleRemote('sharp')">Sharp</div>
+        <div id="p-sharp" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(2,1)">電源</button><button class="r-btn" onclick="send(2,2)">消音</button><button class="r-btn" onclick="send(2,3)">メニュー</button><button class="r-btn" onclick="send(2,4)">音量＋</button><button class="r-btn" onclick="send(2,5)">音量－</button><button class="r-btn" onclick="send(2,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('sharp')">閉じる</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('tosh')">Toshiba</div>
+        <div id="p-tosh" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(3,1)">電源</button><button class="r-btn" onclick="send(3,2)">消音</button><button class="r-btn" onclick="send(3,3)">メニュー</button><button class="r-btn" onclick="send(3,4)">音量＋</button><button class="r-btn" onclick="send(3,5)">音量－</button><button class="r-btn" onclick="send(3,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('tosh')">閉じる</button></div></div>
+    </div>
+</div>
+
+<div id="t2" class="content">
+    <div class="grid">
+        <div class="m-btn" onclick="toggleRemote('lg')">LG</div>
+        <div id="p-lg" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(5,1)">電源</button><button class="r-btn" onclick="send(5,2)">消音</button><button class="r-btn" onclick="send(5,3)">メニュー</button><button class="r-btn" onclick="send(5,4)">音量＋</button><button class="r-btn" onclick="send(5,5)">音量－</button><button class="r-btn" onclick="send(5,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('lg')">閉じる</button></div></div>
+        
+        <div class="m-btn" onclick="toggleRemote('sam')">Samsung</div>
+        <div id="p-sam" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(6,1)">電源</button><button class="r-btn" onclick="send(6,2)">消音</button><button class="r-btn" onclick="send(6,3)">メニュー</button><button class="r-btn" onclick="send(6,4)">音量＋</button><button class="r-btn" onclick="send(6,5)">音量－</button><button class="r-btn" onclick="send(6,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('sam')">閉じる</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('his')">Hisense</div>
+        <div id="p-his" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(7,1)">電源</button><button class="r-btn" onclick="send(7,2)">消音</button><button class="r-btn" onclick="send(7,3)">メニュー</button><button class="r-btn" onclick="send(7,4)">音量＋</button><button class="r-btn" onclick="send(7,5)">音量－</button><button class="r-btn" onclick="send(7,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('his')">閉じる</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('tcl')">TCL</div>
+        <div id="p-tcl" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(8,1)">電源</button><button class="r-btn" onclick="send(8,2)">消音</button><button class="r-btn" onclick="send(8,3)">メニュー</button><button class="r-btn" onclick="send(8,4)">音量＋</button><button class="r-btn" onclick="send(8,5)">音量－</button><button class="r-btn" onclick="send(8,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('tcl')">閉じる</button></div></div>
+    </div>
+</div>
+
+<div id="t4" class="content">
+    <div class="grid">
+        <div class="m-btn" onclick="toggleRemote('epson')">EPSON</div>
+        <div id="p-epson" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(20,1)">電源</button><button class="r-btn" onclick="send(20,2)">消音</button><button class="r-btn" onclick="send(20,3)">メニュー</button><button class="r-btn" onclick="send(20,4)">入力切替</button><button class="r-btn" onclick="send(20,5)">レンズ</button><button class="r-btn r-btn-cls" onclick="toggleRemote('epson')">閉じる</button></div></div>
+        
+        <div class="m-btn" onclick="toggleRemote('pana_p')">Panasonic</div>
+        <div id="p-pana_p" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(21,1)">電源</button><button class="r-btn" onclick="send(21,2)">AV消音</button><button class="r-btn" onclick="send(21,3)">メニュー</button><button class="r-btn" onclick="send(21,4)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('pana_p')">閉じる</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('nec_p')">NEC</div>
+        <div id="p-nec_p" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(22,1)">電源</button><button class="r-btn" onclick="send(22,2)">消音</button><button class="r-btn" onclick="send(22,3)">メニュー</button><button class="r-btn" onclick="send(22,4)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('nec_p')">閉じる</button></div></div>
+
+        <div class="m-btn" onclick="toggleRemote('benq')">BenQ</div>
+        <div id="p-benq" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(23,1)">電源</button><button class="r-btn" onclick="send(23,2)">消音</button><button class="r-btn" onclick="send(23,3)">メニュー</button><button class="r-btn" onclick="send(23,4)">ソース切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('benq')">閉じる</button></div></div>
+    </div>
+</div>
+
+<div id="t3" class="content">
+    <div class="grid">
+        <div class="m-btn" onclick="toggleRemote('funai')">Funai</div>
+        <div id="p-funai" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(10,1)">電源</button><button class="r-btn" onclick="send(10,2)">消音</button><button class="r-btn" onclick="send(10,3)">メニュー</button><button class="r-btn" onclick="send(10,4)">音量＋</button><button class="r-btn" onclick="send(10,5)">音量－</button><button class="r-btn" onclick="send(10,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('funai')">閉じる</button></div></div>
+        
+        <div class="m-btn" onclick="toggleRemote('iris')">アイリスオーヤマ</div>
+        <div id="p-iris" class="remote-panel"><div class="remote-grid"><button class="r-btn r-btn-pwr" onclick="send(11,1)">電源</button><button class="r-btn" onclick="send(11,2)">消音</button><button class="r-btn" onclick="send(11,3)">メニュー</button><button class="r-btn" onclick="send(11,4)">音量＋</button><button class="r-btn" onclick="send(11,5)">音量－</button><button class="r-btn" onclick="send(11,6)">入力切替</button><button class="r-btn r-btn-cls" onclick="toggleRemote('iris')">閉じる</button></div></div>
+    </div>
+</div>
+
+<div id="t5" class="content">
+    <div id="scanHistory"><p style="text-align:center;color:#555;">📡 赤外線信号を待機中...</p></div>
+</div>
+
+<div id="t6" class="content">
+    <button style="background:linear-gradient(180deg,#f33,#800); width:100%; height:150px; border-radius:20px; color:#fff; font-size:24px; font-weight:bold; border:4px solid #fff;" onclick="send(99,1)">全システム<br>強制終了 (KILL)</button>
+</div>
+
+<div class="log" id="log">> V27 FULL-SPEC SYSTEM ONLINE.</div>
+
+<script>
+    let bChar;
+    const S_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
+    const C_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+
+    function tab(id){
+        document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function toggleRemote(id) {
+        const p = document.getElementById('p-' + id);
+        const isActive = p.style.display === 'block';
+        document.querySelectorAll('.remote-panel').forEach(el => el.style.display = 'none');
+        if(!isActive) p.style.display = 'block';
+    }
+
+    async function send(m, c) {
+        try {
+            if(!bChar) {
+                const dev = await navigator.bluetooth.requestDevice({ filters: [{ name: "V27_ULTIMATE_BT" }], optionalServices: [S_UUID] });
+                const g = await dev.gatt.connect();
+                const s = await g.getPrimaryService(S_UUID);
+                bChar = await s.getCharacteristic(C_UUID);
+                await bChar.startNotifications();
+                bChar.addEventListener('characteristicvaluechanged', (e) => {
+                    const code = new TextDecoder().decode(e.target.value);
+                    addScanResult(code);
+                });
+                log("Bluetooth接続済み");
+            }
+            await bChar.writeValue(new Uint8Array([m, c]));
+            log("送信成功: ID " + m + "-" + c);
+        } catch (e) { log("エラー: " + e); }
+    }
+
+    function addScanResult(hex) {
+        const hist = document.getElementById('scanHistory');
+        if(hist.querySelector('p')) hist.innerHTML = '';
+        const card = document.createElement('div');
+        card.className = 'scan-card';
+        card.innerHTML = `<div><div style="font-weight:bold;">受信コード</div><small style="color:var(--green)">0x${hex}</small></div><button class="btn-replay" onclick="send(99,0)">放つ</button>`;
+        hist.prepend(card);
+        log("解析完了: " + hex);
+    }
+
+    function log(m){ document.getElementById('log').innerText = "> " + m; }
+</script>
+</body>
+</html>
